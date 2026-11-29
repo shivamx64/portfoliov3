@@ -7,14 +7,19 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://shivam-jha.dev',
+  site: 'https://shivamx64.github.io',
+  base: '/portfoliov3',
+
   integrations: [react(), mdx(), sitemap()],
+
   vite: {
     plugins: [tailwindcss()],
   },
+
   build: {
     inlineStylesheets: 'auto',
   },
+
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'viewport',
