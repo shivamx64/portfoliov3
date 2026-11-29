@@ -1,0 +1,376 @@
+---
+import Reveal from '../ui/Reveal';
+import OrbitalStamp from '../ui/OrbitalStamp.astro';
+import CopyEmail from './CopyEmail';
+import { site, socialLinks } from '../../data/site';
+
+const projectSubject = encodeURIComponent('Project enquiry — let’s build something');
+const projectBody = encodeURIComponent(
+  `Hi Shivam,\n\nI'm reaching out about a project.\n\nWhat we're building:\n\nWhat I'm looking for:\n\nTimeline:\n\nBudget range (optional):\n\nLinks / context:\n\nThanks!`,
+);
+const projectMailto = `mailto:${site.email}?subject=${projectSubject}&body=${projectBody}`;
+const contactSocials = socialLinks.filter((link) => link.external);
+---
+
+<section class="contact section-pad" id="contact" aria-labelledby="contact-title">
+  <div class="contact-grid-overlay" aria-hidden="true"></div>
+
+  <div class="shell contact-shell">
+    <div class="contact-top">
+      <p class="eyebrow">05 / Contact</p>
+      <div class="contact-stamp">
+        <OrbitalStamp
+          text="OPEN FOR SELECT PROJECTS · FREELANCE · COLLABORATION · "
+          label="SJ"
+        />
+      </div>
+    </div>
+
+    <Reveal client:visible>
+      <div class="contact-grid">
+        <div class="contact-main">
+          <h2 class="contact-title" id="contact-title">
+            HAVE AN<br />IDEA?<br />
+            <span class="contact-title-accent">LET'S BUILD</span><br />
+            SOMETHING<span class="contact-title-dot">.</span>
+          </h2>
+
+          <p class="contact-lede">
+            Whether you're starting something new, improving an existing product, or looking for
+            someone to bring an idea to life, I'd love to hear about it.
+          </p>
+
+          <div class="contact-actions">
+            <a class="btn btn-primary" href={projectMailto}>
+              Start a project
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="btn btn-ghost"
+              href={site.resume}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Download résumé
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="contact-aside" aria-label="Contact details">
+          <div class="contact-block">
+            <p class="eyebrow">Email</p>
+            <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <CopyEmail email={site.email} client:visible />
+          </div>
+
+          <div class="contact-block">
+            <p class="eyebrow">Elsewhere</p>
+            <ul class="contact-socials">
+              {
+                contactSocials.map((link) => (
+                  <li>
+                    <a href={link.href} target="_blank" rel="noreferrer noopener">
+                      <span>{link.label}</span>
+                      <span class="contact-social-handle">{link.handle}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="contact-block">
+            <p class="eyebrow">Based in</p>
+            <p class="contact-location">{site.location}</p>
+            <p class="meta contact-timezone">{site.timezone}</p>
+            <p class="contact-availability">
+              <span class="contact-availability-dot" aria-hidden="true"></span>
+              {site.availability}
+            </p>
+          </div>
+        </aside>
+      </div>
+    </Reveal>
+
+    <Reveal client:visible>
+      <div class="contact-brief">
+        <div>
+          <p class="eyebrow">A useful first message</p>
+          <p class="contact-brief-copy">
+            No form, no funnel. A short email with the shape of the idea is enough to start.
+          </p>
+        </div>
+        <ul class="contact-brief-list">
+          <li><span aria-hidden="true">01</span> What you're building</li>
+          <li><span aria-hidden="true">02</span> The problem it solves</li>
+          <li><span aria-hidden="true">03</span> Where you are now</li>
+          <li><span aria-hidden="true">04</span> Timeline and scope</li>
+        </ul>
+        <a class="link-line contact-brief-link" href={projectMailto}>
+          Send a project note <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: clip;
+    background: var(--c-paper);
+  }
+
+  .contact-grid-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 7.5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  }
+
+  .contact-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  .contact-stamp {
+    display: none;
+    margin-top: -2.4rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .contact-main {
+    min-width: 0;
+  }
+
+  .contact-title {
+    font-family: var(--ff-display);
+    font-size: clamp(3.2rem, 9.2vw, 9.8rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.82;
+    text-wrap: balance;
+  }
+
+  .contact-title-accent {
+    color: var(--c-accent);
+  }
+
+  .contact-title-dot {
+    color: var(--c-accent);
+  }
+
+  .contact-lede {
+    max-width: 39ch;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--c-muted);
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .contact-aside {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .contact-block {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-email {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 0.45rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+    transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .contact-email:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+
+  .contact-socials {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.45rem;
+  }
+
+  .contact-socials a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--c-line);
+    font-family: var(--ff-display);
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .contact-socials a:hover {
+    color: var(--c-accent);
+  }
+
+  .contact-social-handle {
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-location {
+    margin-top: 0.45rem;
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-timezone {
+    margin-top: 0.15rem;
+    color: var(--c-muted);
+  }
+
+  .contact-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    font-family: var(--ff-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .contact-availability-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #15803d;
+  }
+
+  .contact-brief {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .contact-brief-copy {
+    max-width: 34ch;
+    margin-top: 0.55rem;
+    color: var(--c-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .contact-brief-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.5rem;
+  }
+
+  .contact-brief-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .contact-brief-list li span {
+    color: var(--c-accent);
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+  }
+
+  .contact-brief-link {
+    justify-self: start;
+  }
+
+  @media (min-width: 640px) {
+    .contact-stamp {
+      display: block;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+    }
+
+    .contact-aside {
+      padding-top: 0.25rem;
+    }
+
+    .contact-brief {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto;
+      align-items: end;
+    }
+
+    .contact-brief-link {
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-title {
+      font-size: clamp(5.2rem, 8.6vw, 9.5rem);
+    }
+
+    .contact-aside {
+      gap: 1.8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-email,
+    .contact-socials a,
+    .copy-email {
+      transition: none;
+    }
+  }
+</style>

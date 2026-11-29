@@ -1,0 +1,380 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/shivam-portrait.jpg';
+import Reveal from '../ui/Reveal';
+import { interests, site } from '../../data/site';
+import { experience } from '../../data/experience';
+---
+
+<section class="about section-pad" id="about" aria-labelledby="about-title">
+  <div class="shell">
+    <div class="about-kicker">
+      <p class="eyebrow">03 / About</p>
+      <p class="eyebrow about-kicker-right">The person behind the work</p>
+    </div>
+
+    <Reveal client:visible>
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-blue-block" aria-hidden="true"></div>
+          <div class="about-sky-block" aria-hidden="true"></div>
+          <div class="about-portrait registration duotone">
+            <Image
+              src={portrait}
+              alt="Portrait of Shivam Jha"
+              widths={[480, 720, 960]}
+              sizes="(max-width: 767px) 72vw, 34vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="grain-layer" aria-hidden="true"></span>
+          </div>
+          <div class="about-portrait-caption">
+            <span>Shivam Jha</span>
+            <span>Bengaluru / 2026</span>
+          </div>
+          <span class="about-side-label" aria-hidden="true">Engineer / Designer / Builder</span>
+        </div>
+
+        <div class="about-content">
+          <h2 class="about-statement" id="about-title">
+            AN ENGINEER AT THE <span class="text-accent">INTERSECTION</span> OF TECHNOLOGY, DESIGN
+            &amp; CREATIVE PROBLEM-SOLVING.
+          </h2>
+
+          <div class="about-body">
+            <p>
+              I'm Shivam — a software engineer and creative developer based in Bengaluru. I like
+              work that lives between disciplines: an interface that needs a better data model, a
+              deployment path that changes how a product feels, a small interaction that makes a
+              system easier to understand.
+            </p>
+            <p>
+              My background is in backend engineering, cloud-native infrastructure, and open source,
+              but I care just as much about typography, composition, and the experience on the other
+              side of the screen. That range is the point.
+            </p>
+          </div>
+
+          <div class="about-interests">
+            <p class="eyebrow">Interests / threads</p>
+            <ul>
+              {
+                interests.map((interest) => (
+                  <li>
+                    <span aria-hidden="true">+</span>
+                    {interest}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="about-experience">
+            <div class="about-experience-head">
+              <p class="eyebrow">Experience / snapshot</p>
+              <a class="link-line" href="/about">Full story <span aria-hidden="true">↗</span></a>
+            </div>
+            <ul>
+              {
+                experience.slice(0, 4).map((entry) => (
+                  <li class="about-experience-row">
+                    <span class="about-experience-period">{entry.period}</span>
+                    <span class="about-experience-role">{entry.role}</span>
+                    <span class="about-experience-org">{entry.organisation}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="about-links">
+            <a class="btn btn-ghost" href="/about">
+              More about me
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="link-line"
+              href={site.resume}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Download résumé <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    background: var(--c-white);
+  }
+
+  .about-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  .about-kicker-right {
+    display: none;
+  }
+
+  .about-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    margin-right: clamp(0.5rem, 4vw, 3rem);
+  }
+
+  .about-blue-block {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64%;
+    height: 56%;
+    background: var(--c-accent);
+  }
+
+  .about-sky-block {
+    position: absolute;
+    bottom: 12%;
+    left: 0;
+    width: 36%;
+    aspect-ratio: 1;
+    border: 1px solid var(--c-line-strong);
+    border-radius: 999px;
+    background: var(--c-sky);
+  }
+
+  .about-portrait {
+    position: absolute;
+    right: 9%;
+    bottom: 0;
+    z-index: 2;
+    width: 76%;
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--c-navy);
+  }
+
+  .about-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 26%;
+  }
+
+  .about-portrait-caption {
+    position: absolute;
+    right: 9%;
+    bottom: 0;
+    left: 9%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.45rem 0.55rem;
+    background: var(--c-white);
+    color: var(--c-navy);
+    font-family: var(--ff-mono);
+    font-size: 0.46rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .about-side-label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transform: translate(-48%, -50%) rotate(-90deg);
+    white-space: nowrap;
+  }
+
+  .about-content {
+    min-width: 0;
+  }
+
+  .about-statement {
+    max-width: 20ch;
+    font-family: var(--ff-display);
+    font-size: clamp(2.1rem, 4.8vw, 4.8rem);
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.94;
+    text-wrap: balance;
+  }
+
+  .text-accent {
+    color: var(--c-accent);
+  }
+
+  .about-body {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 48rem;
+    color: var(--c-muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .about-interests {
+    margin-top: clamp(1.8rem, 3vw, 2.5rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .about-interests ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 1.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .about-interests li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .about-interests li span {
+    color: var(--c-accent);
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+  }
+
+  .about-experience {
+    margin-top: clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  .about-experience-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .about-experience-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.2rem 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .about-experience-period {
+    grid-row: span 2;
+    padding-top: 0.1rem;
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .about-experience-role {
+    font-family: var(--ff-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .about-experience-org {
+    color: var(--c-muted);
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: clamp(1.8rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 640px) {
+    .about-kicker-right {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .about-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+
+    .about-visual {
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      margin-right: 0;
+    }
+
+    .about-portrait {
+      width: 78%;
+    }
+
+    .about-portrait-caption {
+      right: 16%;
+      left: 16%;
+    }
+
+    .about-interests ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about-portrait {
+      width: 76%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-portrait {
+      width: 82%;
+    }
+
+    .about-side-label {
+      display: none;
+    }
+
+    .about-experience-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-experience-period {
+      grid-row: auto;
+    }
+  }
+</style>

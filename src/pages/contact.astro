@@ -1,0 +1,575 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Reveal from '../components/ui/Reveal';
+import CopyEmail from '../components/contact/CopyEmail';
+import { services } from '../data/services';
+import { site, socialLinks } from '../data/site';
+
+const subject = encodeURIComponent('Project enquiry — Shivam Jha');
+const body = encodeURIComponent(
+  `Hi Shivam,\n\nI'm reaching out about a project.\n\nWhat we're building:\n\nWhat I'm looking for:\n\nTimeline:\n\nBudget range (optional):\n\nLinks / context:\n\nThanks!`,
+);
+const projectMailto = `mailto:${site.email}?subject=${subject}&body=${body}`;
+const contactSocials = socialLinks.filter((link) => link.external);
+---
+
+<BaseLayout
+  title="Contact"
+  description="Start a conversation with Shivam Jha — freelance projects, collaborations, and software engineering work."
+>
+  <PageHeader eyebrow="Contact / Say hello" index="Bengaluru, India · IST / UTC+5:30">
+    <Fragment slot="title">
+      HAVE AN<br />IDEA?<br /><span class="text-accent">LET'S BUILD</span><br />SOMETHING.
+    </Fragment>
+    <Fragment slot="lede">
+      <p>
+        Whether you're starting something new, improving an existing product, or looking for
+        someone to bring an idea to life, I'd love to hear about it.
+      </p>
+    </Fragment>
+    <Fragment slot="meta">
+      <div class="contact-header-meta">
+        <span class="meta">Freelance / collaboration</span>
+        <span class="meta">Email is the best place to start</span>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  <section class="contact-details section-pad-sm" aria-labelledby="contact-details-title">
+    <div class="shell contact-details-grid">
+      <div class="contact-email-block">
+        <h2 class="eyebrow" id="contact-details-title">Email / preferred</h2>
+        <a class="contact-big-email" href={`mailto:${site.email}`}>{site.email}</a>
+        <CopyEmail email={site.email} client:visible />
+        <p class="contact-email-note">
+          No form, no funnel. A short email with the shape of the idea is enough to start.
+        </p>
+      </div>
+
+      <aside class="contact-side" aria-label="Contact details">
+        <div class="contact-side-block">
+          <p class="eyebrow">Elsewhere</p>
+          <ul class="contact-socials">
+            {
+              contactSocials.map((link) => (
+                <li>
+                  <a href={link.href} target="_blank" rel="noreferrer noopener">
+                    <span>{link.label}</span>
+                    <span class="contact-social-handle">{link.handle}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="contact-side-block">
+          <p class="eyebrow">Based in</p>
+          <p class="contact-location">{site.location}</p>
+          <p class="meta contact-timezone">{site.timezone}</p>
+          <p class="contact-availability">
+            <span class="contact-availability-dot" aria-hidden="true"></span>
+            {site.availability}
+          </p>
+        </div>
+
+        <div class="contact-side-block">
+          <p class="eyebrow">Résumé</p>
+          <a class="link-line" href={site.resume} target="_blank" rel="noreferrer noopener">
+            Download PDF <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="contact-services section-pad" aria-labelledby="contact-services-title">
+    <div class="shell">
+      <div class="contact-services-head">
+        <div>
+          <p class="eyebrow text-sky">Freelance / collaboration</p>
+          <h2 class="section-title-sm contact-services-title" id="contact-services-title">
+            WHAT I CAN<br />HELP WITH.
+          </h2>
+        </div>
+        <p class="contact-services-lede">
+          The best digital products are not designed in one room and engineered in another. I work
+          across the whole surface, from the first sketch to the systems that keep it running.
+        </p>
+      </div>
+
+      <div class="contact-service-list">
+        {
+          services.map((service) => (
+            <Reveal client:visible>
+              <article class="contact-service-row">
+                <span class="contact-service-index" aria-hidden="true">
+                  {service.index}
+                </span>
+                <div>
+                  <h3 class="contact-service-title">{service.title}</h3>
+                  <p class="contact-service-subtitle">{service.subtitle}</p>
+                </div>
+                <p class="contact-service-copy">{service.description}</p>
+                <ul class="contact-service-caps" aria-label={`${service.title} capabilities`}>
+                  {service.capabilities.slice(0, 4).map((capability) => (
+                    <li>{capability}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))
+        }
+      </div>
+
+      <div class="contact-services-cta">
+        <p class="contact-services-cta-copy">
+          Have a project in mind, or just want to compare notes? Tell me what you are building.
+        </p>
+        <a class="btn btn-inverse" href={projectMailto}>
+          Start a project
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-brief section-pad-sm" aria-labelledby="contact-brief-title">
+    <div class="shell contact-brief-grid">
+      <div>
+        <p class="eyebrow">Before you write</p>
+        <h2 class="contact-brief-title" id="contact-brief-title">
+          A USEFUL<br />FIRST MESSAGE.
+        </h2>
+        <p class="contact-brief-lede">
+          No form, no funnel. A short email with the shape of the idea is enough to start. If you
+          are not sure yet, that is fine too.
+        </p>
+        <a class="link-line contact-brief-mail" href={`mailto:${site.email}`}>
+          {site.email} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <ol class="contact-brief-list">
+        <li>
+          <span aria-hidden="true">01</span>
+          <div>
+            <h3>What you're building</h3>
+            <p>The product, the idea, or the problem in a sentence or two.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">02</span>
+          <div>
+            <h3>The problem it solves</h3>
+            <p>Who it is for, and what changes if it works.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">03</span>
+          <div>
+            <h3>Where you are now</h3>
+            <p>A sketch, a prototype, a live product, or a blank page.</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">04</span>
+          <div>
+            <h3>Timeline and scope</h3>
+            <p>When you need it, and what a useful first version looks like.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-details {
+    background: var(--c-white);
+  }
+
+  .contact-details-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .contact-email-block {
+    min-width: 0;
+  }
+
+  .contact-email-block .eyebrow {
+    color: var(--c-muted);
+  }
+
+  .contact-big-email {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 0.8rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--c-line-strong);
+    font-family: var(--ff-display);
+    font-size: clamp(1.55rem, 4.2vw, 3.8rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+    transition:
+      border-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+  }
+
+  .contact-big-email:hover {
+    border-color: var(--c-accent);
+    color: var(--c-accent);
+  }
+
+  .contact-email-note {
+    max-width: 38ch;
+    margin-top: 1.5rem;
+    color: var(--c-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+
+  .contact-side {
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+  }
+
+  .contact-side-block {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-side-block .eyebrow {
+    color: var(--c-muted);
+  }
+
+  .contact-socials {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.5rem;
+  }
+
+  .contact-socials a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--c-line);
+    font-family: var(--ff-display);
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .contact-socials a:hover {
+    color: var(--c-accent);
+  }
+
+  .contact-social-handle {
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-location {
+    margin-top: 0.5rem;
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-timezone {
+    margin-top: 0.15rem;
+    color: var(--c-muted);
+  }
+
+  .contact-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    font-family: var(--ff-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .contact-availability-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: #15803d;
+  }
+
+  .contact-side-block .link-line {
+    margin-top: 0.7rem;
+  }
+
+  .contact-services {
+    position: relative;
+    overflow: clip;
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .contact-services::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    opacity: 0.4;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--c-line-inverse) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-line-inverse) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 7.5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  }
+
+  .contact-services .shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-services-head {
+    display: grid;
+    gap: 2rem;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--c-line-inverse);
+  }
+
+  .contact-services-title {
+    margin-top: 1rem;
+    color: var(--c-paper);
+  }
+
+  .contact-services-lede {
+    max-width: 38ch;
+    color: var(--c-sky);
+    font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+    line-height: 1.65;
+  }
+
+  .contact-service-list {
+    border-bottom: 1px solid var(--c-line-inverse);
+  }
+
+  .contact-service-row {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.6rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--c-line-inverse);
+  }
+
+  .contact-service-row:first-child {
+    border-top: 0;
+  }
+
+  .contact-service-index {
+    padding-top: 0.2rem;
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-service-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .contact-service-subtitle {
+    margin-top: 0.4rem;
+    color: var(--c-sky);
+    font-size: 0.86rem;
+    line-height: 1.45;
+  }
+
+  .contact-service-copy {
+    grid-column: 2;
+    max-width: 46ch;
+    color: var(--c-sky);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .contact-service-caps {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .contact-service-caps li {
+    padding: 0.25rem 0.45rem;
+    border: 1px solid var(--c-line-inverse-strong);
+    color: var(--c-paper);
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .contact-services-cta {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .contact-services-cta-copy {
+    max-width: 40ch;
+    color: var(--c-sky);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .contact-services-cta .btn {
+    justify-self: start;
+  }
+
+  .contact-brief {
+    background: var(--c-paper);
+  }
+
+  .contact-brief-grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .contact-brief-title {
+    margin-top: 1rem;
+    font-family: var(--ff-display);
+    font-size: clamp(2.6rem, 6.5vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 0.82;
+  }
+
+  .contact-brief-lede {
+    max-width: 38ch;
+    margin-top: 1.5rem;
+    color: var(--c-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .contact-brief-mail {
+    margin-top: 1.5rem;
+    color: var(--c-navy);
+  }
+
+  .contact-brief-mail:hover {
+    color: var(--c-accent);
+  }
+
+  .contact-brief-list {
+    display: grid;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .contact-brief-list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .contact-brief-list li > span {
+    padding-top: 0.2rem;
+    color: var(--c-accent);
+    font-family: var(--ff-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-brief-list h3 {
+    font-family: var(--ff-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .contact-brief-list p {
+    margin-top: 0.25rem;
+    color: var(--c-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 768px) {
+    .contact-details-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    }
+
+    .contact-side {
+      padding-top: 0.25rem;
+    }
+
+    .contact-services-head {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+    }
+
+    .contact-service-row {
+      grid-template-columns: 3rem minmax(0, 3.4fr) minmax(0, 2.6fr) minmax(0, 3fr);
+      gap: clamp(1rem, 2vw, 2rem);
+      align-items: start;
+    }
+
+    .contact-service-copy,
+    .contact-service-caps {
+      grid-column: auto;
+      padding-top: 0.35rem;
+    }
+
+    .contact-services-cta {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .contact-services-cta .btn {
+      justify-self: end;
+    }
+
+    .contact-brief-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .contact-big-email {
+      font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-big-email,
+    .contact-socials a {
+      transition: none;
+    }
+  }
+</style>

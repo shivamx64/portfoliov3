@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for does not exist." noindex>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found-grid grid-lines" aria-hidden="true"></div>
+
+    <div class="shell not-found-shell">
+      <div class="not-found-top">
+        <p class="eyebrow">Error / 404</p>
+        <p class="meta">Page not found</p>
+      </div>
+
+      <div class="not-found-main">
+        <p class="not-found-code" aria-hidden="true">404</p>
+        <div>
+          <h1 class="not-found-title" id="not-found-title">
+            THIS PAGE<br /><span class="text-accent">ISN'T HERE.</span>
+          </h1>
+          <p class="not-found-copy">
+            The link may be old, the page may have moved, or the address might have a typo. The
+            work is still a good place to start.
+          </p>
+          <div class="not-found-actions">
+            <a class="btn btn-primary" href="/">
+              Back home
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="/work">
+              See the work
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="not-found-foot">
+        <span class="meta">Shivam Jha / Portfolio</span>
+        <a class="link-line" href="/contact">Report a broken link</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    overflow: clip;
+    min-height: calc(100svh - var(--header-h));
+    background: var(--c-paper);
+  }
+
+  .not-found-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+
+  .not-found-shell {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: calc(100svh - var(--header-h));
+    flex-direction: column;
+    padding-block: 1rem;
+  }
+
+  .not-found-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  .not-found-main {
+    display: grid;
+    flex: 1;
+    gap: 1.5rem;
+    align-content: center;
+    padding-block: 3rem;
+  }
+
+  .not-found-code {
+    color: transparent;
+    font-family: var(--ff-display);
+    font-size: clamp(6rem, 22vw, 22rem);
+    font-weight: 600;
+    letter-spacing: -0.09em;
+    line-height: 0.65;
+    -webkit-text-stroke: 1px var(--c-line-strong);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .not-found-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.7rem, 7vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 0.84;
+    text-wrap: balance;
+  }
+
+  .not-found-copy {
+    max-width: 42ch;
+    margin-top: 1.5rem;
+    color: var(--c-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+
+  .not-found-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  @media (min-width: 768px) {
+    .not-found-main {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

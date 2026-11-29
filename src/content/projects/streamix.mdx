@@ -1,0 +1,88 @@
+---
+title: StreamiX
+description: An asynchronous video processing and streaming platform built around a queued transcoding pipeline.
+category: Distributed media systems
+year: 2025 — Present
+role: Design & engineering
+timeline: 2025 — Present
+status: Active development
+stack:
+  - Go
+  - Redis Streams
+  - FFmpeg
+  - PostgreSQL
+  - HLS
+  - Next.js
+links:
+  - label: GitHub
+    href: https://github.com/shivamx64/streamix
+    external: true
+  - label: Live site
+    href: https://streami-x-lilac.vercel.app/
+    external: true
+visual: streamix
+order: 1
+---
+
+## The short version
+
+StreamiX is a video processing and streaming platform built around one idea: uploading a video should not mean waiting for it to finish processing.
+
+The product accepts an upload, stores the source, and hands the heavy work to a separate worker pipeline. Workers transcode the file with FFmpeg, generate adaptive HLS outputs, write metadata to PostgreSQL, and report progress back to the interface. The person who uploaded the video can leave the page and come back later.
+
+I designed and built the system end to end — the product surface, the API, the worker pipeline, the data model, and the deployment path.
+
+## The problem
+
+Video transcoding is compute-heavy, slow, and unpredictable. Running it inside a normal request cycle creates a bad product: the request times out, the browser waits, and one large upload can block work for everyone else.
+
+The architecture needed to separate three concerns:
+
+1. **Accepting an upload quickly** without pretending the video is ready.
+2. **Processing the video reliably** even when a worker fails.
+3. **Delivering the result** in a format that adapts to the viewer's connection.
+
+That separation is the whole project.
+
+## The pipeline
+
+The flow is intentionally linear at the surface and asynchronous underneath:
+
+**Upload → object storage → Redis Stream → worker → FFmpeg → HLS outputs → metadata → playback**
+
+The API owns authentication, upload handling, and job records. Redis Streams acts as the queue and consumer group, so multiple workers can pull jobs without stepping on each other. A worker downloads the source, runs FFmpeg to create the output renditions, uploads the segments and playlists, and updates job state.
+
+The dashboard is a Next.js application that polls job state and presents progress, output status, and playback information.
+
+## Decisions that mattered
+
+### Redis Streams instead of a simple list
+
+A plain queue is easy to start with, but it makes failure handling vague. Redis Streams gives the system consumer groups, pending entries, and acknowledgement semantics. That makes it possible to reason about a job that was delivered to a worker but never completed.
+
+### Idempotent outputs
+
+A worker can die halfway through a job. Retrying is only safe if the output path is predictable and existing artifacts can be replaced without creating duplicates. Output naming is derived from the job and rendition, not from a timestamp or random value.
+
+### HLS as a delivery format
+
+A single MP4 is not enough for a platform that needs to adapt to different screens and connections. HLS gives the player a master playlist and multiple renditions, with the player choosing what to fetch.
+
+### PostgreSQL for state, not for media
+
+The database stores users, videos, job records, and output metadata. It does not store video bytes. Object storage handles the media; the database handles the truth about what exists and what state it is in.
+
+## What I built
+
+- A Go API with authenticated upload and job endpoints.
+- A Redis Streams-backed worker pipeline with consumer groups and retry handling.
+- FFmpeg transcoding into multiple resolutions and adaptive HLS playlists.
+- PostgreSQL models for videos, jobs, renditions, and processing events.
+- A Next.js dashboard for upload, progress, and playback.
+- A container-first deployment path designed for Kubernetes.
+
+## What is still in progress
+
+StreamiX is an active build. The core upload, queue, transcode, and playback path exists. The next layer is operational maturity: deeper observability, cleaner autoscaling signals based on queue depth, and a more complete failure-recovery story for long-running jobs.
+
+The interesting part is not the demo. It is making the system behave when a worker disappears, a file is larger than expected, or a retry arrives for work that already happened.

@@ -1,0 +1,291 @@
+---
+import { navigation } from '../../data/navigation';
+import { site, socialLinks } from '../../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div>
+        <p class="eyebrow text-sky">End of page / start of something</p>
+        <a href="/contact" class="footer-callout">
+          <span>LET'S MAKE</span>
+          <span>SOMETHING GOOD.</span>
+        </a>
+      </div>
+
+      <div class="footer-contact">
+        <p class="eyebrow text-sky">Write to me</p>
+        <a class="footer-email" href={`mailto:${site.email}`}>
+          {site.email}
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="footer-resume" href={site.resume} target="_blank" rel="noreferrer noopener">
+          Download résumé <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div>
+        <p class="eyebrow text-sky">Index</p>
+        <ul class="footer-list">
+          {
+            navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+          <li><a href="/">Home</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow text-sky">Elsewhere</p>
+        <ul class="footer-list">
+          {
+            socialLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noreferrer noopener' : undefined}
+                >
+                  {link.label}
+                  {link.external && <span aria-hidden="true"> ↗</span>}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow text-sky">Studio</p>
+        <ul class="footer-list footer-list-meta">
+          <li>{site.location}</li>
+          <li>{site.timezone}</li>
+          <li class="footer-availability">
+            <span class="footer-dot" aria-hidden="true"></span>
+            {site.availability}
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="eyebrow text-sky">Colophon</p>
+        <ul class="footer-list footer-list-meta">
+          <li>Astro · React · TypeScript</li>
+          <li>Tailwind CSS · Motion</li>
+          <li>Set in Space Grotesk & Inter</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} Shivam Jha. All rights reserved.</p>
+      <p>Designed &amp; built in Bengaluru, India.</p>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+
+  <div class="footer-wordmark" aria-hidden="true">
+    <span>SHIVAM JHA</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .footer-top {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(3.5rem, 6vw, 6rem) clamp(2.5rem, 4vw, 4rem);
+    border-top: 1px solid var(--c-line-inverse);
+  }
+
+  .footer-callout {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-family: var(--ff-display);
+    font-size: clamp(2.4rem, 6.4vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
+    text-wrap: balance;
+  }
+
+  .footer-callout span {
+    display: block;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .footer-callout:hover span:last-child {
+    color: var(--c-sky);
+  }
+
+  .footer-contact {
+    display: grid;
+    align-content: end;
+    gap: 0.6rem;
+  }
+
+  .footer-email {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--c-line-inverse-strong);
+    font-family: var(--ff-display);
+    font-size: clamp(1.05rem, 2.2vw, 1.6rem);
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+    transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .footer-email:hover {
+    border-color: var(--c-sky);
+    color: var(--c-sky);
+  }
+
+  .footer-resume {
+    width: fit-content;
+    font-family: var(--ff-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-sky);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .footer-resume:hover {
+    color: var(--c-white);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--c-line-inverse);
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .footer-list a {
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  }
+
+  .footer-list a:hover {
+    border-color: var(--c-sky);
+    color: var(--c-sky);
+  }
+
+  .footer-list-meta {
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+    text-transform: uppercase;
+  }
+
+  .footer-availability {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--c-paper);
+  }
+
+  .footer-dot {
+    display: inline-block;
+    width: 0.4rem;
+    height: 0.4rem;
+    flex: none;
+    border-radius: 999px;
+    background: #4ade80;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--c-line-inverse);
+    font-family: var(--ff-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c-sky);
+  }
+
+  .footer-bottom a {
+    color: var(--c-paper);
+    transition: color var(--dur-fast) ease;
+  }
+
+  .footer-bottom a:hover {
+    color: var(--c-sky);
+  }
+
+  .footer-wordmark {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding-inline: var(--gutter);
+    padding-top: 1.5rem;
+    line-height: 0.68;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .footer-wordmark span {
+    display: block;
+    width: 100%;
+    color: transparent;
+    font-family: var(--ff-display);
+    font-size: clamp(4.2rem, 16.8vw, 17rem);
+    font-weight: 600;
+    letter-spacing: -0.075em;
+    line-height: 0.68;
+    white-space: nowrap;
+    -webkit-text-stroke: 1px var(--c-line-inverse-strong);
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-top {
+      grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.6fr);
+      align-items: end;
+    }
+
+    .footer-contact {
+      justify-items: end;
+      text-align: right;
+    }
+  }
+</style>

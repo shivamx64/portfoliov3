@@ -1,0 +1,95 @@
+---
+type Props = {
+  items?: string[];
+  variant?: 'accent' | 'navy' | 'paper';
+  speed?: number;
+};
+
+const {
+  items = [
+    'Design',
+    'Develop',
+    'Deploy',
+    'Interfaces',
+    'Systems',
+    'Open source',
+    'Available for select projects',
+  ],
+  variant = 'accent',
+  speed = 34,
+} = Astro.props;
+
+const loop = [...items, ...items, ...items, ...items];
+---
+
+<div class={`marquee-band marquee-${variant}`} aria-hidden="true">
+  <div class="marquee-track" style={`animation-duration:${speed}s`}>
+    {
+      loop.map((item, index) => (
+        <span class="marquee-item">
+          <span>{item}</span>
+          <span class="marquee-mark">{index % 3 === 0 ? '✳' : '+'}</span>
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .marquee-band {
+    overflow: hidden;
+    width: 100%;
+    border-top: 1px solid var(--c-line);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .marquee-accent {
+    border-color: var(--c-accent);
+    background: var(--c-accent);
+    color: var(--c-white);
+  }
+
+  .marquee-navy {
+    border-color: var(--c-navy);
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .marquee-paper {
+    background: var(--c-paper);
+    color: var(--c-navy);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1.2rem, 2.5vw, 2.5rem);
+    padding: clamp(0.85rem, 1.8vw, 1.35rem) clamp(0.9rem, 1.8vw, 1.6rem);
+    font-family: var(--ff-display);
+    font-size: clamp(1.5rem, 2.7vw, 2.65rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee-mark {
+    font-family: var(--ff-mono);
+    font-size: 0.8em;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

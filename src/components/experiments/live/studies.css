@@ -1,0 +1,505 @@
+.study-live {
+  --study-line: rgba(248, 251, 255, 0.22);
+  --study-line-strong: rgba(248, 251, 255, 0.38);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--c-line-inverse-strong);
+  background: var(--c-navy);
+  color: var(--c-paper);
+}
+
+.study-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Field ------------------------------------------------------------------ */
+.study-field {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  min-height: 20rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(21, 94, 239, 0.28), transparent 58%),
+    var(--c-navy);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.study-field::before,
+.study-field::after {
+  position: absolute;
+  z-index: 0;
+  content: '';
+  pointer-events: none;
+  background: rgba(128, 191, 255, 0.14);
+}
+
+.study-field::before {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.study-field::after {
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+}
+
+.study-field-hint {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.9rem;
+  left: 1rem;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Kinetic ---------------------------------------------------------------- */
+.study-kinetic {
+  background: var(--c-navy);
+}
+
+.kinetic-stage {
+  position: relative;
+  display: grid;
+  min-height: 25rem;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(21, 94, 239, 0.24), transparent 58%),
+    var(--c-navy);
+  touch-action: pan-y;
+}
+
+.kinetic-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(128, 191, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 191, 255, 0.16) 1px, transparent 1px);
+  background-size: 12.5% 100%, 100% 6.25rem;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 78%);
+}
+
+.kinetic-layer {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  font-family: var(--ff-display);
+  font-weight: 600;
+  letter-spacing: -0.075em;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  transition: transform 0.28s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.kinetic-layer-front {
+  color: var(--c-sky);
+  transform: translate(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 14px)) rotate(2deg);
+}
+
+.kinetic-layer-back {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: transparent;
+  transform: translate(calc(-50% + var(--mx, 0) * -16px), calc(-50% + var(--my, 0) * -12px))
+    rotate(-4deg);
+  -webkit-text-stroke: 1px rgba(248, 251, 255, 0.42);
+}
+
+.kinetic-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kinetic-corner {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  pointer-events: none;
+  opacity: 0.7;
+  background:
+    linear-gradient(var(--c-sky), var(--c-sky)) center / 100% 1px no-repeat,
+    linear-gradient(var(--c-sky), var(--c-sky)) center / 1px 100% no-repeat;
+}
+
+.kinetic-corner-a {
+  top: 1rem;
+  left: 1rem;
+}
+
+.kinetic-corner-b {
+  right: 1rem;
+  bottom: 1rem;
+}
+
+/* Orbit ------------------------------------------------------------------ */
+.study-orbit {
+  background: var(--c-navy);
+}
+
+.orbit-stage {
+  position: relative;
+  display: grid;
+  min-height: 26rem;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(0.75rem, 2.5vw, 2rem);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(21, 94, 239, 0.2), transparent 60%),
+    var(--c-navy);
+}
+
+.orbit-system {
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.orbit-ring {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: orbit-rotate linear infinite;
+  animation-play-state: var(--orbit-play, running);
+}
+
+.orbit-ring-outer {
+  animation-duration: calc(var(--orbit-speed, 28s) * 3);
+}
+
+.orbit-ring-middle {
+  animation-duration: calc(var(--orbit-speed, 28s) * 2);
+  animation-direction: reverse;
+}
+
+.orbit-ring-inner {
+  animation-duration: calc(var(--orbit-speed, 28s) * 1.15);
+}
+
+@keyframes orbit-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 4.6rem;
+  height: 4.6rem;
+  place-content: center;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.orbit-center span:first-child {
+  font-family: var(--ff-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.orbit-center span:last-child {
+  margin-top: 0.25rem;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.38rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.orbit-readout {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.9rem;
+  left: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Modules ---------------------------------------------------------------- */
+.study-modules {
+  background: var(--c-navy);
+}
+
+.modules-stage {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 70% 30%, rgba(21, 94, 239, 0.2), transparent 58%),
+    var(--c-navy);
+}
+
+.modules-grid {
+  display: grid;
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  border: 1px solid var(--study-line);
+  background: var(--study-line);
+}
+
+.module-cell {
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: rgba(7, 26, 53, 0.72);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-out-expo);
+}
+
+.module-cell:hover {
+  background: rgba(128, 191, 255, 0.2);
+  transform: scale(0.9);
+}
+
+.module-cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--c-white);
+  outline-offset: -2px;
+}
+
+.module-cell-accent {
+  background: var(--c-accent);
+}
+
+.module-cell-sky {
+  background: var(--c-sky);
+}
+
+.module-cell-white {
+  background: var(--c-white);
+}
+
+.modules-stage-meta {
+  display: flex;
+  width: min(100%, 30rem);
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.65rem auto 0;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.modules-palette {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.modules-swatch {
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1px solid var(--study-line-strong);
+  padding: 0;
+  transition: outline-color 0.15s ease;
+}
+
+.modules-swatch[aria-pressed='true'] {
+  outline: 2px solid var(--c-white);
+  outline-offset: 2px;
+}
+
+.modules-swatch-accent {
+  background: var(--c-accent);
+}
+
+.modules-swatch-sky {
+  background: var(--c-sky);
+}
+
+.modules-swatch-white {
+  background: var(--c-white);
+}
+
+/* Shared controls -------------------------------------------------------- */
+.study-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--study-line);
+  background: var(--c-navy);
+}
+
+.study-field-label,
+.study-range-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--c-sky);
+  font-family: var(--ff-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.study-input {
+  width: 8.5rem;
+  min-height: 2.1rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--study-line-strong);
+  background: transparent;
+  color: var(--c-paper);
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.study-input:focus-visible {
+  outline: 2px solid var(--c-sky);
+  outline-offset: 2px;
+}
+
+.kinetic-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.study-chip,
+.study-button {
+  min-height: 2.1rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--study-line-strong);
+  background: transparent;
+  color: var(--c-paper);
+  font-family: var(--ff-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.study-chip:hover,
+.study-button:hover {
+  border-color: var(--c-white);
+  background: var(--c-white);
+  color: var(--c-navy);
+}
+
+.study-chip[aria-pressed='true'],
+.study-button[aria-pressed='true'] {
+  border-color: var(--c-sky);
+  background: var(--c-sky);
+  color: var(--c-navy);
+}
+
+.study-button-quiet {
+  border-color: transparent;
+  color: var(--c-sky);
+}
+
+.study-range {
+  width: 8rem;
+  accent-color: var(--c-sky);
+}
+
+.study-range-value {
+  min-width: 2.2rem;
+  color: var(--c-paper);
+  font-size: 0.5rem;
+}
+
+.study-note {
+  margin-left: auto;
+  color: rgba(220, 238, 255, 0.6);
+  font-family: var(--ff-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .study-field {
+    aspect-ratio: 4 / 3;
+    min-height: 17rem;
+  }
+
+  .kinetic-stage {
+    min-height: 19rem;
+  }
+
+  .orbit-stage {
+    min-height: 20rem;
+  }
+
+  .modules-stage {
+    padding: 1rem;
+  }
+
+  .study-note {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring {
+    animation: none;
+  }
+
+  .kinetic-layer,
+  .module-cell {
+    transition: none;
+  }
+
+  .kinetic-layer-front,
+  .kinetic-layer-back {
+    transform: translate(-50%, -50%);
+  }
+
+  .kinetic-layer-front {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+  }
+}

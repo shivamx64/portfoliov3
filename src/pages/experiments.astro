@@ -1,0 +1,468 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/layout/PageHeader.astro';
+import Reveal from '../components/ui/Reveal';
+import FieldStudy from '../components/experiments/live/FieldStudy';
+import KineticStudy from '../components/experiments/live/KineticStudy';
+import OrbitStudy from '../components/experiments/live/OrbitStudy';
+import ModulesStudy from '../components/experiments/live/ModulesStudy';
+import { experiments } from '../data/experiments';
+---
+
+<BaseLayout
+  title="Experiments"
+  description="Interactive experiments by Shivam Jha — studies in canvas, typography, motion, SVG, and modular composition."
+>
+  <PageHeader eyebrow="Experiments / Playground" index="04 live studies · 2026">
+    <Fragment slot="title">
+      PLAY<br /><span class="text-accent">GROUND.</span>
+    </Fragment>
+    <Fragment slot="lede">
+      <p>
+        Small studies in type, motion, and interaction. Not every idea needs to become a product;
+        some are just worth making.
+      </p>
+    </Fragment>
+    <Fragment slot="meta">
+      <div class="lab-header-meta">
+        <span class="meta">Canvas / SVG / CSS / React</span>
+        <span class="meta">Built into this site</span>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  <section class="lab-index section-pad-sm" aria-labelledby="lab-index-title">
+    <div class="shell">
+      <div class="lab-index-head">
+        <h2 class="eyebrow" id="lab-index-title">The studies</h2>
+        <p class="meta">Pick one / move around / break nothing</p>
+      </div>
+
+      <nav class="lab-index-grid" aria-label="Experiment index">
+        {
+          experiments.map((experiment) => (
+            <a class="lab-index-item" href={`#${experiment.slug}`}>
+              <span class="lab-index-number">{experiment.index}</span>
+              <span class="lab-index-title">{experiment.title}</span>
+              <span class="lab-index-subtitle">{experiment.subtitle}</span>
+              <span class="lab-index-tags">{experiment.tags.join(' / ')}</span>
+              <span class="lab-index-arrow" aria-hidden="true">
+                ↓
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </section>
+
+  <div class="studies">
+    {
+      experiments.map((experiment, index) => (
+        <section
+          id={experiment.slug}
+          class={`study-section ${index % 2 === 0 ? 'study-section-paper' : 'study-section-white'}`}
+          aria-labelledby={`${experiment.slug}-title`}
+        >
+          <div class="shell">
+            <div class="study-head">
+              <div class="study-title-wrap">
+                <p class="eyebrow study-kicker">
+                  Study {experiment.index} / {experiment.year}
+                </p>
+                <h2 class="study-title" id={`${experiment.slug}-title`}>
+                  {experiment.title}<span class="study-title-dot">.</span>
+                </h2>
+                <p class="study-subtitle">{experiment.subtitle}</p>
+              </div>
+
+              <div class="study-meta">
+                <p class="study-description">{experiment.description}</p>
+                <ul class="study-tags" aria-label={`${experiment.title} tags`}>
+                  {experiment.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="study-stage-wrap">
+              {experiment.slug === 'field' && <FieldStudy client:visible />}
+              {experiment.slug === 'kinetic' && <KineticStudy client:visible />}
+              {experiment.slug === 'orbit' && <OrbitStudy client:visible />}
+              {experiment.slug === 'modules' && <ModulesStudy client:visible />}
+            </div>
+
+            <div class="study-foot">
+              <span class="study-foot-status">
+                <span class="study-foot-dot" aria-hidden="true"></span>
+                Live study
+              </span>
+              <a class="link-line" href="#lab-index-title">
+                Back to index <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="lab-outro section-pad-sm" aria-labelledby="lab-outro-title">
+    <div class="shell lab-outro-grid">
+      <div>
+        <p class="eyebrow text-sky">The playground is always open</p>
+        <h2 class="lab-outro-title" id="lab-outro-title">
+          MORE SOON.<br />PROBABLY.
+        </h2>
+      </div>
+      <div class="lab-outro-copy">
+        <p>
+          These studies are built as part of this site, using the same palette and type system as
+          the rest of the work. More land here when they are ready.
+        </p>
+        <div class="lab-outro-links">
+          <a class="btn btn-inverse" href="/work">
+            See the work
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="link-line" href="/contact">Start a conversation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lab-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--c-line);
+  }
+
+  .lab-index {
+    background: var(--c-paper);
+  }
+
+  .lab-index-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  .lab-index-head .eyebrow {
+    color: var(--c-accent);
+  }
+
+  .lab-index-grid {
+    display: grid;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .lab-index-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    gap: 0.3rem 0.75rem;
+    padding-block: 1.2rem;
+    border-top: 1px solid var(--c-line);
+    transition:
+      background-color var(--dur-fast) ease,
+      padding-left var(--dur-base) var(--ease-out-expo);
+  }
+
+  .lab-index-item:first-child {
+    border-top: 0;
+  }
+
+  .lab-index-item:hover {
+    padding-left: 0.5rem;
+    background: var(--c-white);
+  }
+
+  .lab-index-number {
+    grid-row: span 3;
+    padding-top: 0.2rem;
+    color: var(--c-accent);
+    font-family: var(--ff-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .lab-index-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .lab-index-subtitle {
+    color: var(--c-muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  .lab-index-tags {
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lab-index-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    align-self: center;
+    color: var(--c-muted);
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    transition:
+      color var(--dur-fast) ease,
+      transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .lab-index-item:hover .lab-index-arrow {
+    color: var(--c-accent);
+    transform: translateY(0.2rem);
+  }
+
+  .study-section {
+    position: relative;
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .study-section-paper {
+    background: var(--c-paper);
+  }
+
+  .study-section-white {
+    background: var(--c-white);
+  }
+
+  .study-head {
+    display: grid;
+    gap: 1.75rem;
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .study-kicker {
+    color: var(--c-accent);
+  }
+
+  .study-title {
+    margin-top: 0.8rem;
+    font-family: var(--ff-display);
+    font-size: clamp(3.4rem, 9vw, 8.5rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.8;
+    text-transform: uppercase;
+  }
+
+  .study-title-dot {
+    color: var(--c-accent);
+  }
+
+  .study-subtitle {
+    margin-top: 0.85rem;
+    color: var(--c-muted);
+    font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+    line-height: 1.5;
+  }
+
+  .study-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+
+  .study-description {
+    color: var(--c-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .study-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .study-stage-wrap {
+    position: relative;
+  }
+
+  .study-stage-wrap::before {
+    position: absolute;
+    top: -0.6rem;
+    left: 0;
+    width: 2.5rem;
+    height: 1px;
+    content: '';
+    background: var(--c-accent);
+  }
+
+  .study-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    color: var(--c-muted);
+  }
+
+  .study-foot-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--ff-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .study-foot-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--c-accent);
+  }
+
+  .lab-outro {
+    position: relative;
+    overflow: clip;
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .lab-outro::before {
+    position: absolute;
+    inset: 0;
+    content: '';
+    opacity: 0.4;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--c-line-inverse) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--c-line-inverse) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 7.5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  }
+
+  .lab-outro .shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .lab-outro-grid {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+  }
+
+  .lab-outro-title {
+    margin-top: 1rem;
+    font-family: var(--ff-display);
+    font-size: clamp(3rem, 7.5vw, 7.5rem);
+    font-weight: 600;
+    letter-spacing: -0.065em;
+    line-height: 0.82;
+  }
+
+  .lab-outro-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 36rem;
+  }
+
+  .lab-outro-copy p {
+    color: var(--c-sky);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .lab-outro-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .lab-outro-links .link-line {
+    color: var(--c-paper);
+  }
+
+  .lab-outro-links .link-line:hover {
+    color: var(--c-sky);
+  }
+
+  @media (min-width: 640px) {
+    .lab-index-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lab-index-item {
+      padding: 1.5rem;
+      border-top: 1px solid var(--c-line);
+      border-left: 1px solid var(--c-line);
+    }
+
+    .lab-index-item:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .lab-index-item:nth-child(-n + 2) {
+      border-top: 0;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .study-head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+    }
+
+    .study-meta {
+      padding-bottom: 0.35rem;
+    }
+
+    .lab-outro-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lab-index-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .lab-index-item:nth-child(3) {
+      border-left: 1px solid var(--c-line);
+    }
+
+    .lab-index-item:nth-child(3),
+    .lab-index-item:nth-child(4) {
+      border-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-index-item,
+    .lab-index-arrow {
+      transition: none;
+    }
+  }
+</style>

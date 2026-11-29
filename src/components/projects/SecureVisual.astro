@@ -1,0 +1,410 @@
+---
+type Props = {
+  class?: string;
+};
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  class={`visual visual-secure registration grain ${className}`}
+  role="img"
+  aria-label="System map of the secure delivery pipeline: source, build, scan, sign, policy gate, and deploy"
+>
+  <div class="visual-grid grid-lines-inverse" aria-hidden="true"></div>
+
+  <div class="visual-top" aria-hidden="true">
+    <span class="meta">System map / Delivery path</span>
+    <span class="meta visual-status">
+      <span class="status-dot"></span>
+      Policy gated
+    </span>
+  </div>
+
+  <div class="secure-word" aria-hidden="true">
+    <span>SECURE</span>
+    <span>DELIVERY</span>
+  </div>
+
+  <div class="secure-layout" aria-hidden="true">
+    <ol class="pipeline">
+      <li class="pipeline-node">
+        <span class="node-index">01</span>
+        <span class="node-copy">
+          <span class="node-title">Source</span>
+          <span class="node-meta">Semgrep / static analysis</span>
+        </span>
+        <span class="node-state">Checked</span>
+      </li>
+      <li class="pipeline-node">
+        <span class="node-index">02</span>
+        <span class="node-copy">
+          <span class="node-title">Build</span>
+          <span class="node-meta">Docker / immutable artifact</span>
+        </span>
+        <span class="node-state">Built</span>
+      </li>
+      <li class="pipeline-node">
+        <span class="node-index">03</span>
+        <span class="node-copy">
+          <span class="node-title">Scan</span>
+          <span class="node-meta">Trivy / SBOM / findings</span>
+        </span>
+        <span class="node-state">Scanned</span>
+      </li>
+      <li class="pipeline-node">
+        <span class="node-index">04</span>
+        <span class="node-copy">
+          <span class="node-title">Sign</span>
+          <span class="node-meta">Cosign / provenance</span>
+        </span>
+        <span class="node-state">Signed</span>
+      </li>
+      <li class="pipeline-node pipeline-node-accent">
+        <span class="node-index">05</span>
+        <span class="node-copy">
+          <span class="node-title">Deploy</span>
+          <span class="node-meta">Kubernetes / Terraform</span>
+        </span>
+        <span class="node-state">Released</span>
+      </li>
+    </ol>
+
+    <div class="gate">
+      <div class="gate-ring gate-ring-outer"></div>
+      <div class="gate-ring gate-ring-inner"></div>
+      <div class="gate-cross gate-cross-h"></div>
+      <div class="gate-cross gate-cross-v"></div>
+      <div class="gate-core">
+        <span class="gate-label">Policy</span>
+        <span class="gate-value">PASS</span>
+      </div>
+      <span class="gate-note gate-note-1">Evidence</span>
+      <span class="gate-note gate-note-2">Artifact</span>
+      <span class="gate-note gate-note-3">Policy</span>
+    </div>
+  </div>
+
+  <div class="visual-bottom" aria-hidden="true">
+    <span class="meta">Evidence → gate → release</span>
+    <span class="meta">Python / Kubernetes / Terraform</span>
+  </div>
+
+  <span class="scan-line" aria-hidden="true"></span>
+</div>
+
+<style>
+  .visual-secure {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .visual-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .visual-top,
+  .visual-bottom {
+    position: absolute;
+    right: clamp(0.85rem, 1.6vw, 1.5rem);
+    left: clamp(0.85rem, 1.6vw, 1.5rem);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--c-sky);
+  }
+
+  .visual-top {
+    top: clamp(0.85rem, 1.6vw, 1.5rem);
+  }
+
+  .visual-bottom {
+    bottom: clamp(0.85rem, 1.6vw, 1.5rem);
+  }
+
+  .visual-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--c-paper);
+  }
+
+  .status-dot {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: #4ade80;
+  }
+
+  .secure-word {
+    position: absolute;
+    right: 2%;
+    bottom: 4%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    color: transparent;
+    font-family: var(--ff-display);
+    font-size: clamp(2.8rem, 7.4vw, 7.2rem);
+    font-weight: 600;
+    letter-spacing: -0.075em;
+    line-height: 0.78;
+    opacity: 0.26;
+    -webkit-text-stroke: 1px var(--c-sky);
+    pointer-events: none;
+  }
+
+  .secure-layout {
+    position: absolute;
+    top: 17%;
+    right: 5%;
+    bottom: 15%;
+    left: 5%;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1rem, 2.4vw, 2rem);
+    align-items: center;
+  }
+
+  .pipeline {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pipeline-node {
+    display: grid;
+    grid-template-columns: 1.2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: clamp(0.34rem, 0.7vw, 0.55rem);
+    border-top: 1px solid var(--c-line-inverse);
+    font-family: var(--ff-mono);
+  }
+
+  .pipeline-node:last-child {
+    border-bottom: 1px solid var(--c-line-inverse);
+  }
+
+  .node-index {
+    color: var(--c-sky);
+    font-size: 0.48rem;
+    letter-spacing: 0.08em;
+  }
+
+  .node-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .node-title {
+    color: var(--c-paper);
+    font-family: var(--ff-display);
+    font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1;
+  }
+
+  .node-meta {
+    overflow: hidden;
+    color: var(--c-sky);
+    font-size: 0.46rem;
+    letter-spacing: 0.03em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .node-state {
+    color: var(--c-sky);
+    font-size: 0.44rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pipeline-node-accent .node-title,
+  .pipeline-node-accent .node-state {
+    color: var(--c-sky);
+  }
+
+  .pipeline-node-accent {
+    border-color: var(--c-accent);
+  }
+
+  .gate {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    max-width: 12rem;
+    width: 100%;
+    place-items: center;
+    justify-self: center;
+  }
+
+  .gate-ring {
+    position: absolute;
+    border-radius: 999px;
+  }
+
+  .gate-ring-outer {
+    inset: 0;
+    border: 1px dashed rgba(128, 191, 255, 0.48);
+    animation: rotate 36s linear infinite;
+  }
+
+  .gate-ring-inner {
+    inset: 14%;
+    border: 1px solid rgba(128, 191, 255, 0.7);
+  }
+
+  .gate-cross {
+    position: absolute;
+    background: rgba(128, 191, 255, 0.28);
+  }
+
+  .gate-cross-h {
+    top: 50%;
+    left: -8%;
+    width: 116%;
+    height: 1px;
+  }
+
+  .gate-cross-v {
+    top: -8%;
+    left: 50%;
+    width: 1px;
+    height: 116%;
+  }
+
+  .gate-core {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 46%;
+    aspect-ratio: 1;
+    place-content: center;
+    text-align: center;
+    background: var(--c-accent);
+    color: var(--c-white);
+    font-family: var(--ff-mono);
+    text-transform: uppercase;
+  }
+
+  .gate-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+  }
+
+  .gate-value {
+    margin-top: 0.2rem;
+    font-family: var(--ff-display);
+    font-size: clamp(1rem, 2vw, 1.65rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .gate-note {
+    position: absolute;
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.42rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .gate-note-1 {
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gate-note-2 {
+    top: 50%;
+    right: -4%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+  }
+
+  .gate-note-3 {
+    bottom: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .scan-line {
+    position: absolute;
+    top: 14%;
+    right: 0;
+    left: 0;
+    z-index: 3;
+    height: 1px;
+    background: var(--c-accent);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .visual-secure:hover .scan-line {
+    animation: scan 2.8s var(--ease-in-out-quart) infinite;
+  }
+
+  @keyframes scan {
+    0% {
+      opacity: 0;
+      transform: translateY(0);
+    }
+    10% {
+      opacity: 0.9;
+    }
+    80% {
+      opacity: 0.7;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(72%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .visual-secure:hover .scan-line,
+    .gate-ring-outer {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .secure-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gate {
+      display: none;
+    }
+
+    .node-meta {
+      display: none;
+    }
+
+    .secure-word {
+      display: none;
+    }
+
+    .visual-bottom .meta:last-child {
+      display: none;
+    }
+  }
+</style>

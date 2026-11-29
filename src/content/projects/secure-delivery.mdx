@@ -1,0 +1,100 @@
+---
+title: Secure Software Delivery Platform
+description: A DevSecOps platform that makes scanning, signing, policy checks, and cloud-native deployment part of one delivery path.
+category: DevSecOps & cloud infrastructure
+year: "2025"
+role: Design & engineering
+timeline: "2025"
+status: Case study
+stack:
+  - Python
+  - Docker
+  - Kubernetes
+  - Terraform
+  - Trivy
+  - Semgrep
+  - Cosign
+links: []
+visual: secure
+order: 2
+---
+
+## The short version
+
+This project explores a question that shows up in every engineering team sooner or later: how do you make the secure path the easy path?
+
+Instead of treating security as a review that happens after the build, the platform makes scanning, policy checks, artifact signing, and deployment part of the same pipeline. If an artifact does not pass, it does not move forward.
+
+I built the platform around a Python control layer, containerized workloads, Terraform-managed infrastructure, and a Kubernetes deployment target.
+
+## The problem
+
+A secure delivery process often exists as a checklist spread across tools and people:
+
+- A container scanner runs somewhere, but its result is not connected to the deployment decision.
+- An infrastructure change is reviewed manually, but the review is not reproducible.
+- An image is built and deployed, but there is no verifiable link between the image that was tested and the image that is running.
+- Policy exists in a document, not in the pipeline.
+
+That creates gaps. The goal here was to collapse those gaps into a single, inspectable flow.
+
+## The delivery path
+
+The platform follows a staged model:
+
+**Source → static analysis → build → image scan → SBOM & signature → policy gate → deploy → observe**
+
+Each stage produces evidence. The next stage consumes it.
+
+### Static analysis
+
+Semgrep checks the application source for known patterns before a container is built. This catches issues early, when they are cheap to fix.
+
+### Image scanning
+
+Trivy scans the built image for vulnerabilities in operating system packages and application dependencies. The result becomes an input to the policy decision, not a report that gets filed away.
+
+### Artifact integrity
+
+Cosign signs the image and attaches an SBOM. The signature gives the deployment stage a way to verify that the artifact it is about to run is the artifact that was built and checked.
+
+### Infrastructure as code
+
+Terraform provisions the cloud resources and Kubernetes primitives. The infrastructure is versioned, reviewable, and reproducible rather than clicked into existence.
+
+### Policy gate
+
+The pipeline evaluates the evidence against policy. A failed scan, a missing signature, or an unsigned change stops the release. The gate is deliberately boring: one decision, one place to inspect.
+
+### Deployment and observability
+
+Approved artifacts move to Kubernetes. Prometheus and Grafana surface the health of the delivery path and the workloads it manages.
+
+## Design decisions
+
+### Security as a pipeline primitive
+
+The important design choice was not which scanner to use. It was making the scanner's output a first-class input to the release decision. A security tool that only produces a dashboard is easy to ignore.
+
+### One artifact, one identity
+
+The image digest is the anchor. Signing, scanning, and deployment all refer to the same immutable artifact. Tags can move; digests cannot.
+
+### Make the failure state legible
+
+A failed policy check should tell the engineer what failed, which artifact it applies to, and what to do next. The platform is only useful if people can act on it without reading the pipeline source.
+
+## What I built
+
+- A Python orchestration layer for the delivery stages.
+- Containerized build and scan jobs.
+- Terraform modules for the cloud and Kubernetes infrastructure.
+- Trivy and Semgrep integration with structured results.
+- Cosign signing and SBOM generation.
+- A Kubernetes deployment path with Prometheus and Grafana visibility.
+
+## What this project demonstrates
+
+The project is less about a single tool and more about composition: taking a set of security primitives and arranging them into a delivery system where the secure choice is also the default choice.
+
+The next step would be deeper policy authoring and a cleaner operator experience around exceptions — because real teams need a way to handle a known, accepted risk without turning off the gate entirely.

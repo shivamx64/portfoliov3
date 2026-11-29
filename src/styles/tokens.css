@@ -1,0 +1,37 @@
+/* --------------------------------------------------------------------------
+   Design tokens — Blue Swiss Grid
+   All colour, type, spacing, and motion values live here.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Colour */
+  --c-paper: #dceeff;
+  --c-accent: #155eef;
+  --c-navy: #071a35;
+  --c-sky: #80bfff;
+  --c-white: #f8fbff;
+  --c-muted: #536579;
+
+  --c-line: rgba(7, 26, 53, 0.16);
+  --c-line-strong: rgba(7, 26, 53, 0.32);
+  --c-line-inverse: rgba(220, 238, 255, 0.2);
+  --c-line-inverse-strong: rgba(220, 238, 255, 0.42);
+
+  /* Type */
+  --ff-display: 'Space Grotesk Variable', 'Space Grotesk', 'Helvetica Neue', sans-serif;
+  --ff-sans: 'Inter Variable', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ff-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Layout */
+  --shell-max: 1680px;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --grid-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  --header-h: 4.5rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+}

@@ -1,0 +1,75 @@
+---
+title: Open Source
+description: Upstream contributions to CNCF projects, including Kyverno and Project Contour.
+category: CNCF ecosystem
+year: 2024 — Present
+role: Contributor
+timeline: 2024 — Present
+status: Ongoing
+stack:
+  - Go
+  - Kubernetes
+  - Kyverno
+  - Project Contour
+  - CEL
+  - client-go
+links:
+  - label: GitHub
+    href: https://github.com/shivamx64
+    external: true
+  - label: Kyverno
+    href: https://github.com/kyverno/kyverno
+    external: true
+  - label: Contour
+    href: https://github.com/projectcontour/contour
+    external: true
+visual: open-source
+order: 3
+---
+
+## The short version
+
+Open source is where I learned to read a system before changing it.
+
+Most of my upstream work has been in the CNCF ecosystem: Kyverno, a Kubernetes policy engine, and Project Contour, a Kubernetes ingress and gateway project. The changes are small in the context of the codebase, but each one required understanding controller behaviour, API contracts, and the expectations of maintainers.
+
+## Kyverno
+
+I joined Kyverno through the LFX Mentorship programme, working on resource lifecycle management in the cleanup controllers.
+
+The central problem was deletion behaviour. When a policy manages a resource, what happens when that resource is cleaned up? Should deletion cascade? How should the controller propagate Kubernetes `DeleteOptions`? The work touched the controller reconciliation path, CRD behaviour, and the tests that give maintainers confidence in both.
+
+Contributions included:
+
+- Implementing `DeletionPropagationPolicy` support in Kyverno cleanup controllers.
+- Extending reconciliation workflows to propagate `DeleteOptions` through cleanup operations.
+- Adding controller-level tests for TTL-based cleanup and deletion propagation.
+- Shipping upstream changes through maintainer review and documentation updates.
+
+The pull request is [kyverno/kyverno#11368](https://github.com/kyverno/kyverno/pull/11368).
+
+## Project Contour
+
+Contour is a CNCF ingress and gateway project built around Envoy. My contributions there have been in validation and test infrastructure:
+
+- Adding CEL-based validation rules for Contour CRDs, so invalid configuration is rejected at admission time rather than discovered later ([#7368](https://github.com/projectcontour/contour/pull/7368)).
+- Removing deprecated `preserveUnknownFields` settings from CRDs to align with modern Kubernetes API standards ([#7283](https://github.com/projectcontour/contour/pull/7283)).
+- Refactoring end-to-end certificate tests away from direct cert-manager dependencies toward shared testing utilities ([#7511](https://github.com/projectcontour/contour/pull/7511)).
+
+Each change looks narrow. Each one also required understanding why the existing shape existed before changing it.
+
+## Meshery and the wider ecosystem
+
+I have also contributed around Meshery and Layer5, and I spend time reading the code and design discussions of projects I rely on. The cloud-native ecosystem is a good place to learn how large systems stay coherent across many maintainers and release cycles.
+
+## What open source taught me
+
+**Read the surrounding code first.** A patch that works in isolation can still be wrong for the system.
+
+**Tests are part of the argument.** A change is easier to trust when it comes with a case that would have failed before.
+
+**Maintainers optimise for the long term.** A small, well-explained change is usually more welcome than a large, surprising one.
+
+**The interface matters.** CRDs, flags, and error messages are product surfaces. People have to live with them.
+
+That last point is why open-source work has made me a better product engineer, not just a better Go developer.

@@ -1,0 +1,663 @@
+---
+import Reveal from '../ui/Reveal';
+import { experiments } from '../../data/experiments';
+---
+
+<section class="experiments section-pad" id="experiments" aria-labelledby="experiments-title">
+  <div class="experiments-grid-overlay" aria-hidden="true"></div>
+
+  <div class="shell experiments-shell">
+    <Reveal client:visible>
+      <header class="experiments-header">
+        <div>
+          <p class="eyebrow text-paper">04 / Experiments</p>
+          <h2 class="section-title experiments-title" id="experiments-title">
+            PLAY<br />GROUND<span class="experiments-dot">.</span>
+          </h2>
+        </div>
+        <div class="experiments-intro">
+          <p class="lede">
+            A place for small studies in type, motion, and interaction. Not every idea needs to
+            become a product; some are just worth making.
+          </p>
+          <div class="experiments-meta">
+            <span class="meta">04 live studies / 2026</span>
+            <a class="link-line" href="/experiments">
+              Open playground <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </header>
+    </Reveal>
+
+    <Reveal client:visible>
+      <div class="experiment-grid">
+        {
+          experiments.map((experiment) => (
+            <details class={`experiment-tile experiment-tile-${experiment.slug}`}>
+              <summary class="experiment-summary">
+                <div class={`experiment-preview preview-${experiment.preview}`} aria-hidden="true">
+                  {experiment.preview === 'field' && (
+                    <div class="field-preview">
+                      <div class="field-dot-grid" />
+                      <span class="field-ring field-ring-a" />
+                      <span class="field-ring field-ring-b" />
+                      <span class="field-cross field-cross-h" />
+                      <span class="field-cross field-cross-v" />
+                    </div>
+                  )}
+                  {experiment.preview === 'kinetic' && (
+                    <div class="kinetic-preview">
+                      <span class="kinetic-word kinetic-word-back">KINETIC</span>
+                      <span class="kinetic-word kinetic-word-front">KINETIC</span>
+                      <span class="kinetic-meta">MOVE / TYPE / REPEAT</span>
+                    </div>
+                  )}
+                  {experiment.preview === 'orbit' && (
+                    <div class="orbit-preview">
+                      <svg viewBox="0 0 200 200" fill="none">
+                        <circle cx="100" cy="100" r="48" stroke="rgba(128,191,255,.7)" stroke-dasharray="2 8" />
+                        <circle cx="100" cy="100" r="72" stroke="rgba(128,191,255,.4)" stroke-dasharray="2 10" />
+                        <circle cx="100" cy="100" r="92" stroke="rgba(128,191,255,.24)" stroke-dasharray="2 12" />
+                        <circle cx="100" cy="28" r="5" fill="#80BFFF" />
+                        <circle cx="100" cy="100" r="4" fill="#155EEF" />
+                      </svg>
+                      <span class="orbit-preview-label">ORBIT / 03</span>
+                    </div>
+                  )}
+                  {experiment.preview === 'modules' && (
+                    <div class="modules-preview">
+                      {Array.from({ length: 16 }).map((_, cell) => (
+                        <span class={`module-cell module-cell-${cell}`} />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div class="experiment-copy">
+                  <div class="experiment-top">
+                    <span class="meta">{experiment.index} / {experiment.year}</span>
+                    <span class="experiment-arrow" aria-hidden="true">+</span>
+                  </div>
+                  <h3 class="experiment-title">{experiment.title}</h3>
+                  <p class="experiment-subtitle">{experiment.subtitle}</p>
+                  <ul class="experiment-tags" aria-label={`${experiment.title} tags`}>
+                    {experiment.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </summary>
+
+              <div class="experiment-expanded">
+                <p>{experiment.description}</p>
+                <a class="experiment-link" href={`/experiments#${experiment.slug}`}>
+                  Open live study <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </Reveal>
+
+    <Reveal client:visible>
+      <div class="experiments-footer">
+        <p class="experiments-footer-copy">
+          Built as part of this site. More studies land here when they are ready.
+        </p>
+        <a class="btn btn-accent-inverse" href="/experiments">
+          Enter the playground
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  .experiments {
+    position: relative;
+    overflow: clip;
+    background: var(--c-accent);
+    color: var(--c-white);
+  }
+
+  .experiments-grid-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(248, 251, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 251, 255, 0.12) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 7.5rem;
+    mask-image: linear-gradient(to bottom, transparent, black 6%, black 94%, transparent);
+  }
+
+  .experiments-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .experiments-header {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid rgba(248, 251, 255, 0.24);
+  }
+
+  .experiments-title {
+    margin-top: 1.1rem;
+    color: var(--c-white);
+  }
+
+  .experiments-dot {
+    color: var(--c-navy);
+  }
+
+  .experiments-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    max-width: 34rem;
+  }
+
+  .experiments-intro .lede {
+    color: rgba(248, 251, 255, 0.86);
+  }
+
+  .experiments-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(248, 251, 255, 0.24);
+    color: var(--c-white);
+  }
+
+  .experiment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .experiment-tile {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 18rem;
+    flex-direction: column;
+    border: 1px solid rgba(248, 251, 255, 0.28);
+    background: var(--c-navy);
+    color: var(--c-paper);
+    transition:
+      border-color var(--dur-base) ease,
+      transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .experiment-tile:hover,
+  .experiment-tile[open] {
+    border-color: var(--c-white);
+    transform: translateY(-0.25rem);
+  }
+
+  .experiment-tile[open] {
+    transform: none;
+  }
+
+  .experiment-summary {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .experiment-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .experiment-summary:focus-visible {
+    outline: 2px solid var(--c-white);
+    outline-offset: -2px;
+  }
+
+  .experiment-preview {
+    position: relative;
+    overflow: hidden;
+    min-height: 10rem;
+    flex: 1;
+    border-bottom: 1px solid rgba(248, 251, 255, 0.16);
+  }
+
+  .experiment-copy {
+    position: relative;
+    z-index: 2;
+    padding: clamp(0.9rem, 1.6vw, 1.25rem);
+    background: var(--c-navy);
+  }
+
+  .experiment-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--c-sky);
+  }
+
+  .experiment-arrow {
+    display: grid;
+    width: 1.5rem;
+    height: 1.5rem;
+    place-items: center;
+    border: 1px solid rgba(248, 251, 255, 0.3);
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    transition:
+      background-color var(--dur-base) ease,
+      color var(--dur-base) ease,
+      transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .experiment-tile:hover .experiment-arrow,
+  .experiment-tile[open] .experiment-arrow {
+    background: var(--c-white);
+    color: var(--c-navy);
+    transform: translate(0.1rem, -0.1rem);
+  }
+
+  .experiment-tile[open] .experiment-arrow {
+    transform: rotate(45deg);
+  }
+
+  .experiment-title {
+    margin-top: 0.7rem;
+    font-family: var(--ff-display);
+    font-size: clamp(1.8rem, 3.2vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .experiment-subtitle {
+    margin-top: 0.4rem;
+    color: var(--c-sky);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .experiment-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.8rem;
+  }
+
+  .experiment-tags li {
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(220, 238, 255, 0.62);
+  }
+
+  .experiment-tags li + li::before {
+    margin-right: 0.3rem;
+    content: '/';
+    color: var(--c-accent);
+  }
+
+  .experiment-expanded {
+    padding: 0 clamp(0.9rem, 1.6vw, 1.25rem) clamp(1rem, 1.8vw, 1.4rem);
+    background: var(--c-navy);
+  }
+
+  .experiment-expanded p {
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(248, 251, 255, 0.16);
+    color: rgba(220, 238, 255, 0.72);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  .experiment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid var(--c-sky);
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  }
+
+  .experiment-link:hover {
+    border-color: var(--c-white);
+    color: var(--c-white);
+  }
+
+  /* Field preview */
+  .field-preview {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: var(--c-navy);
+  }
+
+  .field-dot-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(128, 191, 255, 0.55) 1px, transparent 1.2px);
+    background-size: 1rem 1rem;
+    opacity: 0.8;
+  }
+
+  .field-ring {
+    position: absolute;
+    border-radius: 999px;
+    transition:
+      transform 0.8s var(--ease-out-expo),
+      opacity 0.8s var(--ease-out-expo);
+  }
+
+  .field-ring-a {
+    top: 18%;
+    left: 18%;
+    width: 40%;
+    aspect-ratio: 1;
+    background: var(--c-accent);
+    mix-blend-mode: screen;
+    opacity: 0.8;
+  }
+
+  .field-ring-b {
+    right: 12%;
+    bottom: 10%;
+    width: 30%;
+    aspect-ratio: 1;
+    border: 1px solid var(--c-sky);
+  }
+
+  .field-cross {
+    position: absolute;
+    background: rgba(248, 251, 255, 0.3);
+  }
+
+  .field-cross-h {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  .field-cross-v {
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 100%;
+  }
+
+  .experiment-tile:hover .field-ring-a {
+    transform: scale(1.35) translate(12%, -8%);
+  }
+
+  .experiment-tile:hover .field-ring-b {
+    transform: scale(1.2) translate(-10%, 6%);
+  }
+
+  /* Kinetic preview */
+  .kinetic-preview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--c-navy);
+  }
+
+  .kinetic-word {
+    position: absolute;
+    font-family: var(--ff-display);
+    font-size: clamp(2.6rem, 5vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 1;
+    transition: transform 0.7s var(--ease-out-expo);
+    white-space: nowrap;
+  }
+
+  .kinetic-word-back {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(128, 191, 255, 0.55);
+    transform: translate(0.18em, -0.15em) rotate(-4deg);
+  }
+
+  .kinetic-word-front {
+    color: var(--c-sky);
+    transform: translate(-0.08em, 0.12em) rotate(2deg);
+  }
+
+  .kinetic-meta {
+    position: absolute;
+    bottom: 0.8rem;
+    left: 0.8rem;
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .experiment-tile:hover .kinetic-word-back {
+    transform: translate(-0.1em, 0.15em) rotate(2deg);
+  }
+
+  .experiment-tile:hover .kinetic-word-front {
+    transform: translate(0.12em, -0.1em) rotate(-2deg);
+  }
+
+  /* Orbit preview */
+  .orbit-preview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--c-navy);
+  }
+
+  .orbit-preview svg {
+    width: 78%;
+    max-width: 15rem;
+    animation: rotate 32s linear infinite;
+  }
+
+  .orbit-preview-label {
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    color: var(--c-sky);
+    font-family: var(--ff-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  .experiment-tile:hover .orbit-preview svg {
+    animation-duration: 8s;
+  }
+
+  /* Modules preview */
+  .modules-preview {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 1px;
+    padding: 12%;
+    background: var(--c-navy);
+  }
+
+  .module-cell {
+    border: 1px solid rgba(128, 191, 255, 0.35);
+    transition:
+      background-color 0.35s ease,
+      transform 0.35s var(--ease-out-expo);
+  }
+
+  .module-cell-1,
+  .module-cell-6,
+  .module-cell-11,
+  .module-cell-12 {
+    background: var(--c-accent);
+    border-color: var(--c-accent);
+  }
+
+  .module-cell-5,
+  .module-cell-10 {
+    background: rgba(128, 191, 255, 0.3);
+  }
+
+  .experiment-tile:hover .module-cell:nth-child(3n) {
+    background: var(--c-sky);
+    transform: scale(0.94);
+  }
+
+  .experiment-tile:hover .module-cell:nth-child(4n + 1) {
+    background: transparent;
+  }
+
+  .experiments-footer {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid rgba(248, 251, 255, 0.24);
+  }
+
+  .experiments-footer-copy {
+    max-width: 38ch;
+    color: rgba(248, 251, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .experiments-footer .btn {
+    justify-self: start;
+  }
+
+  @media (min-width: 640px) {
+    .experiment-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .experiment-tile-field {
+      grid-column: span 2;
+      min-height: 26rem;
+    }
+
+    .experiment-tile-field .experiment-preview {
+      min-height: 16rem;
+    }
+
+    .experiment-tile-kinetic {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .experiments-header {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+    }
+
+    .experiment-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .experiment-tile-field {
+      grid-column: span 2;
+      grid-row: span 2;
+      min-height: 30rem;
+    }
+
+    .experiment-tile-field .experiment-preview {
+      min-height: 18rem;
+    }
+
+    .experiment-tile-kinetic {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+
+    .experiment-tile-orbit,
+    .experiment-tile-modules {
+      grid-column: span 1;
+      min-height: 16rem;
+    }
+
+    .experiment-tile-orbit .experiment-copy,
+    .experiment-tile-modules .experiment-copy {
+      padding: 0.8rem;
+    }
+
+    .experiment-tile-orbit .experiment-title,
+    .experiment-tile-modules .experiment-title {
+      font-size: 1.5rem;
+    }
+
+    .experiment-tile-orbit .experiment-subtitle,
+    .experiment-tile-modules .experiment-subtitle,
+    .experiment-tile-orbit .experiment-tags,
+    .experiment-tile-modules .experiment-tags {
+      display: none;
+    }
+
+    .experiments-footer {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .experiments-footer .btn {
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .experiment-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .experiment-tile-field {
+      grid-column: span 4;
+    }
+
+    .experiment-tile-kinetic {
+      grid-column: span 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .experiment-tile,
+    .experiment-arrow,
+    .field-ring,
+    .kinetic-word,
+    .module-cell {
+      transition: none;
+    }
+
+    .orbit-preview svg {
+      animation: none;
+    }
+
+    .experiment-tile:hover {
+      transform: none;
+    }
+  }
+</style>

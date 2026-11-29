@@ -1,0 +1,20 @@
+---
+import StreamixVisual from './StreamixVisual.astro';
+import SecureVisual from './SecureVisual.astro';
+import OpenSourceVisual from './OpenSourceVisual.astro';
+
+type Props = {
+  visual: 'streamix' | 'secure' | 'open-source';
+  eager?: boolean;
+  class?: string;
+};
+
+const { visual, eager = false, class: className = '' } = Astro.props;
+---
+
+{
+  visual === 'streamix' && <StreamixVisual eager={eager} class={className} />}
+{
+  visual === 'secure' && <SecureVisual class={className} />}
+{
+  visual === 'open-source' && <OpenSourceVisual class={className} />}

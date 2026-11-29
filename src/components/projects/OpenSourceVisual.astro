@@ -1,0 +1,302 @@
+---
+type Props = {
+  class?: string;
+};
+
+const { class: className = '' } = Astro.props;
+---
+
+<div
+  class={`visual visual-open registration grain ${className}`}
+  role="img"
+  aria-label="Open-source contribution map connecting Shivam's work to Kyverno, Project Contour, Meshery, and the CNCF ecosystem"
+>
+  <div class="open-grid" aria-hidden="true"></div>
+
+  <div class="visual-top" aria-hidden="true">
+    <span class="meta">Open source / CNCF ecosystem</span>
+    <span class="meta visual-status">
+      <span class="status-dot"></span>
+      Upstream
+    </span>
+  </div>
+
+  <div class="open-word" aria-hidden="true">
+    <span>OPEN</span>
+    <span>SOURCE</span>
+  </div>
+
+  <div class="orbit-wrap" aria-hidden="true">
+    <svg class="orbit-lines" viewBox="0 0 600 500" fill="none">
+      <g class="orbit-rings">
+        <circle cx="300" cy="250" r="105" stroke="rgba(248,251,255,.34)" stroke-dasharray="2 9"></circle>
+        <circle cx="300" cy="250" r="172" stroke="rgba(248,251,255,.26)" stroke-dasharray="2 12"></circle>
+        <circle cx="300" cy="250" r="238" stroke="rgba(248,251,255,.18)" stroke-dasharray="2 16"></circle>
+      </g>
+      <path d="M300 250 L300 58" stroke="rgba(248,251,255,.4)" stroke-dasharray="3 7"></path>
+      <path d="M300 250 L476 326" stroke="rgba(248,251,255,.4)" stroke-dasharray="3 7"></path>
+      <path d="M300 250 L156 394" stroke="rgba(248,251,255,.4)" stroke-dasharray="3 7"></path>
+      <path d="M300 250 L108 164" stroke="rgba(248,251,255,.4)" stroke-dasharray="3 7"></path>
+      <circle cx="300" cy="58" r="4" fill="#F8FBFF"></circle>
+      <circle cx="476" cy="326" r="4" fill="#F8FBFF"></circle>
+      <circle cx="156" cy="394" r="4" fill="#F8FBFF"></circle>
+      <circle cx="108" cy="164" r="4" fill="#F8FBFF"></circle>
+    </svg>
+
+    <div class="orbit-core">
+      <span class="orbit-core-label">CNCF</span>
+      <span class="orbit-core-meta">Contributor</span>
+    </div>
+
+    <div class="orbit-node orbit-node-kyverno">
+      <span class="orbit-node-index">01</span>
+      <span class="orbit-node-name">Kyverno</span>
+      <span class="orbit-node-meta">Policy lifecycle</span>
+    </div>
+    <div class="orbit-node orbit-node-contour">
+      <span class="orbit-node-index">02</span>
+      <span class="orbit-node-name">Contour</span>
+      <span class="orbit-node-meta">CEL validation</span>
+    </div>
+    <div class="orbit-node orbit-node-meshery">
+      <span class="orbit-node-index">03</span>
+      <span class="orbit-node-name">Meshery</span>
+      <span class="orbit-node-meta">Platform</span>
+    </div>
+    <div class="orbit-node orbit-node-k8s">
+      <span class="orbit-node-index">04</span>
+      <span class="orbit-node-name">Kubernetes</span>
+      <span class="orbit-node-meta">Controllers</span>
+    </div>
+  </div>
+
+  <div class="visual-bottom" aria-hidden="true">
+    <span class="meta">Kyverno / Contour / Meshery</span>
+    <span class="meta">Go · Kubernetes · CEL</span>
+  </div>
+</div>
+
+<style>
+  .visual-open {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background: var(--c-accent);
+    color: var(--c-white);
+  }
+
+  .open-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.8;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(248, 251, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(248, 251, 255, 0.14) 1px, transparent 1px);
+    background-size: calc(100% / 12) 100%, 100% 7.5rem;
+  }
+
+  .visual-top,
+  .visual-bottom {
+    position: absolute;
+    right: clamp(0.85rem, 1.6vw, 1.5rem);
+    left: clamp(0.85rem, 1.6vw, 1.5rem);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--c-white);
+  }
+
+  .visual-top {
+    top: clamp(0.85rem, 1.6vw, 1.5rem);
+  }
+
+  .visual-bottom {
+    bottom: clamp(0.85rem, 1.6vw, 1.5rem);
+    color: rgba(248, 251, 255, 0.78);
+  }
+
+  .visual-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .status-dot {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--c-navy);
+  }
+
+  .open-word {
+    position: absolute;
+    top: 12%;
+    left: 3%;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    color: transparent;
+    font-family: var(--ff-display);
+    font-size: clamp(3.2rem, 9vw, 9rem);
+    font-weight: 600;
+    letter-spacing: -0.075em;
+    line-height: 0.75;
+    opacity: 0.4;
+    -webkit-text-stroke: 1px var(--c-white);
+    pointer-events: none;
+  }
+
+  .orbit-wrap {
+    position: absolute;
+    top: 13%;
+    right: 3%;
+    bottom: 13%;
+    left: 3%;
+    z-index: 2;
+  }
+
+  .orbit-lines {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .orbit-rings {
+    transform-origin: 300px 250px;
+    animation: rotate 52s linear infinite;
+  }
+
+  .orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: clamp(3.5rem, 8vw, 6rem);
+    aspect-ratio: 1;
+    place-content: center;
+    text-align: center;
+    background: var(--c-navy);
+    color: var(--c-white);
+    transform: translate(-50%, -50%);
+  }
+
+  .orbit-core-label {
+    font-family: var(--ff-display);
+    font-size: clamp(0.8rem, 1.6vw, 1.3rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .orbit-core-meta {
+    margin-top: 0.2rem;
+    font-family: var(--ff-mono);
+    font-size: 0.38rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-sky);
+  }
+
+  .orbit-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.35rem 0.45rem;
+    background: var(--c-white);
+    color: var(--c-navy);
+    transition: transform var(--dur-base) var(--ease-out-expo);
+  }
+
+  .orbit-node-index {
+    font-family: var(--ff-mono);
+    font-size: 0.38rem;
+    letter-spacing: 0.08em;
+    color: var(--c-accent);
+  }
+
+  .orbit-node-name {
+    font-family: var(--ff-display);
+    font-size: clamp(0.72rem, 1.3vw, 1rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .orbit-node-meta {
+    font-family: var(--ff-mono);
+    font-size: 0.38rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  .orbit-node-kyverno {
+    top: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .orbit-node-contour {
+    top: 61%;
+    right: 0;
+  }
+
+  .orbit-node-meshery {
+    bottom: 1%;
+    left: 16%;
+  }
+
+  .orbit-node-k8s {
+    top: 24%;
+    left: 0;
+  }
+
+  .visual-open:hover .orbit-node-kyverno {
+    transform: translateX(-50%) translateY(-0.2rem);
+  }
+
+  .visual-open:hover .orbit-node-contour {
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  .visual-open:hover .orbit-node-meshery {
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  .visual-open:hover .orbit-node-k8s {
+    transform: translate(-0.2rem, -0.2rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-rings {
+      animation: none;
+    }
+
+    .orbit-node {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .orbit-wrap {
+      top: 18%;
+      bottom: 17%;
+    }
+
+    .orbit-node-meta {
+      display: none;
+    }
+
+    .orbit-node {
+      padding: 0.25rem 0.35rem;
+    }
+
+    .visual-bottom .meta:last-child {
+      display: none;
+    }
+  }
+</style>

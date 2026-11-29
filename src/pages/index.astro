@@ -1,16 +1,21 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/hero/Hero.astro';
+import Marquee from '../components/ui/Marquee.astro';
+import SelectedWork from '../components/projects/SelectedWork.astro';
+import Services from '../components/services/Services.astro';
+import AboutSection from '../components/about/AboutSection.astro';
+import Experiments from '../components/experiments/Experiments.astro';
+import ContactSection from '../components/contact/ContactSection.astro';
+import { site } from '../data/site';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={site.title} description={site.description}>
+  <Hero />
+  <Marquee />
+  <SelectedWork />
+  <Services />
+  <AboutSection />
+  <Experiments />
+  <ContactSection />
+</BaseLayout>

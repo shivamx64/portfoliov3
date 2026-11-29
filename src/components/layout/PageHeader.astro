@@ -1,0 +1,155 @@
+---
+type Props = {
+  eyebrow: string;
+  index?: string;
+  theme?: 'paper' | 'navy';
+  size?: 'default' | 'compact';
+  class?: string;
+};
+
+const {
+  eyebrow,
+  index,
+  theme = 'paper',
+  size = 'default',
+  class: className = '',
+} = Astro.props;
+---
+
+<header class={`page-header page-header-${theme} page-header-${size} ${className}`}>
+  <div
+    class={`page-header-grid ${theme === 'navy' ? 'grid-lines-inverse' : 'grid-lines'}`}
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="shell page-header-shell">
+    <div class="page-header-top">
+      <p class="eyebrow">{eyebrow}</p>
+      {index && <p class="meta page-header-index">{index}</p>}
+    </div>
+
+    <div class="page-header-main">
+      <h1 class="page-header-title">
+        <slot name="title" />
+      </h1>
+
+      <div class="page-header-aside">
+        <div class="page-header-lede">
+          <slot name="lede" />
+        </div>
+        <div class="page-header-meta">
+          <slot name="meta" />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(3rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--c-line);
+    background: var(--c-paper);
+  }
+
+  .page-header-navy {
+    border-bottom-color: var(--c-line-inverse);
+    background: var(--c-navy);
+    color: var(--c-paper);
+  }
+
+  .page-header-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+  }
+
+  .page-header-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--c-line);
+    color: var(--c-muted);
+  }
+
+  .page-header-navy .page-header-top {
+    border-bottom-color: var(--c-line-inverse);
+    color: var(--c-sky);
+  }
+
+  .page-header-index {
+    text-align: right;
+  }
+
+  .page-header-main {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-top: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  .page-header-title {
+    min-width: 0;
+    font-family: var(--ff-display);
+    font-size: clamp(3.9rem, 12.5vw, 11.5rem);
+    font-weight: 600;
+    letter-spacing: -0.072em;
+    line-height: 0.8;
+    text-wrap: balance;
+  }
+
+  .page-header-compact .page-header-title {
+    font-size: clamp(2.9rem, 8vw, 7.5rem);
+    line-height: 0.86;
+  }
+
+  .page-header-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    max-width: 36rem;
+  }
+
+  .page-header-lede {
+    font-size: clamp(1.02rem, 1.45vw, 1.25rem);
+    line-height: 1.55;
+    letter-spacing: -0.012em;
+    color: var(--c-muted);
+    text-wrap: pretty;
+  }
+
+  .page-header-navy .page-header-lede {
+    color: var(--c-sky);
+  }
+
+  .page-header-meta {
+    color: var(--c-muted);
+  }
+
+  .page-header-navy .page-header-meta {
+    color: var(--c-sky);
+  }
+
+  @media (min-width: 768px) {
+    .page-header-main {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      align-items: end;
+    }
+
+    .page-header-aside {
+      padding-bottom: 0.4rem;
+    }
+  }
+</style>

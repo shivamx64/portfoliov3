@@ -1,0 +1,21 @@
+{
+  "name": "Shivam Jha — Portfolio",
+  "short_name": "Shivam Jha",
+  "description": "Software engineer and creative developer designing and building thoughtful digital experiences, interfaces, and products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#DCEEFF",
+  "theme_color": "#DCEEFF",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
